@@ -1,10 +1,12 @@
-﻿# -*- coding: utf-8 -*-
-# PyInstaller 鎵撳寘閰嶇疆锛氱敓鎴?dist/dyvid/dyvid.exe锛堝崟鐩綍锛屼究浜庝竴璧峰帇缂╋級
+# -*- coding: utf-8 -*-
+# PyInstaller 打包配置：生成 dist/dyvid/dyvid.exe（单目录，便于一起压缩）
+# 用 SPECPATH 而不是写死的绝对路径，这样本地和 GitHub Actions 都能跑。
 from pathlib import Path
 
 from PyInstaller.utils.hooks import collect_all
 
-HERE = Path(r"D:\Deepseek Harness\tools\dyvid")
+HERE = Path(SPECPATH)
+
 datas = [
     (str(HERE / "dy.ico"), "."),
     (str(HERE / "config.example.json"), "."),
@@ -26,7 +28,7 @@ a = Analysis(
     datas=datas,
     hiddenimports=hidden,
     hookspath=[],
-    runtime_hooks=[str(HERE / 'pyi_rth_stdio.py')],
+    runtime_hooks=[str(HERE / "pyi_rth_stdio.py")],
     excludes=["tkinter.test", "test", "unittest", "pydoc_data"],
     noarchive=False,
 )
@@ -53,4 +55,3 @@ coll = COLLECT(
     upx=False,
     name="dyvid",
 )
-
