@@ -1,0 +1,14 @@
+{
+  "vision": {
+    "mode": "local",
+    "api_base": "",
+    "api_model": "",
+    "api_key_file": "data/vision_key.txt"
+  },
+  "summary": {
+    "mode": "api",
+    "api_base": "https://api.deepseek.com/chat/completions",
+    "api_model": "deepseek-chat",
+    "api_key_file": "data/api_key.txt"
+  }
+}
