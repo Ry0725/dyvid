@@ -28,3 +28,7 @@ dist/
 # 调试构建用的 spec
 dyvid_dbg.spec
 
+
+# 本地登录辅助脚本
+登录GitHub.cmd
+
